@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validator App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f2f2f2;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: -8px;
+      margin-bottom: 8px;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #218838;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Form Validator</h2>
+  <form id="form">
+    <input type="text" id="username" placeholder="Username">
+    <div class="error" id="usernameError"></div>
+
+    <input type="email" id="email" placeholder="Email">
+    <div class="error" id="emailError"></div>
+
+    <input type="password" id="password" placeholder="Password">
+    <div class="error" id="passwordError"></div>
+
+    <button type="submit">Submit</button>
+    <div class="success" id="successMessage"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById('form');
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      validateForm();
+    });
+
+    function validateForm() {
+      let username = usernameInput.value.trim();
+      let email = emailInput.value.trim();
+      let password = passwordInput.value.trim();
+
+      let isValid = true;
+
+      // Username validation
+      if (username.length < 3) {
+        document.getElementById('usernameError').innerText = "Username must be at least 3 characters.";
+        isValid = false;
+      } else {
+        document.getElementById('usernameError').innerText = "";
+      }
+
+      // Email validation
+      if (!validateEmail(email)) {
+        document.getElementById('emailError').innerText = "Enter a valid email address.";
+        isValid = false;
+      } else {
+        document.getElementById('emailError').innerText = "";
+      }
+
+      // Password validation
+      if (password.length < 6) {
+        document.getElementById('passwordError').innerText = "Password must be at least 6 characters.";
+        isValid = false;
+      } else {
+        document.getElementById('passwordError').innerText = "";
+      }
+
+      // Final success message
+      if (isValid) {
+        document.getElementById('successMessage').innerText = "Form submitted successfully!";
+        form.reset();
+        setTimeout(() => {
+          document.getElementById('successMessage').innerText = "";
+        }, 3000);
+      } else {
+        document.getElementById('successMessage').innerText = "";
+      }
+    }
+
+    function validateEmail(email) {
+      // Simple regex for email validation
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email);
+    }
+  </script>
+
+</body>
+</html>
